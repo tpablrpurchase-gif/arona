@@ -207,13 +207,13 @@
         </div>
 
         <form id="login-form" novalidate>
-          <label for="username">Username</label>
+          <label for="username">Email</label>
           <input
             id="username"
             name="username"
-            type="text"
+            type="email"
             autocomplete="username"
-            placeholder="admin"
+            placeholder="admin@arona.app"
             required
           >
 
@@ -237,10 +237,9 @@
           <button class="primary-button" type="submit">Login to ARONA</button>
         </form>
 
-        <div class="demo-details">
-          <strong>Demo Login</strong>
-          <span>Username: <b>admin</b></span>
-          <span>Password: <b>arona123</b></span>
+        <div class="auth-details">
+          <strong>Secure Firebase Login</strong>
+          <span>Registered Email ಮತ್ತು Password ಬಳಸಿ Login ಮಾಡಿ.</span>
         </div>
       </div>
     </section>
@@ -1282,6 +1281,6 @@
       </main>
     </section>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>

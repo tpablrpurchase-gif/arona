@@ -1,6 +1,25 @@
-const DEMO_USERNAME = "admin";
-const DEMO_PASSWORD = "arona123";
-const SESSION_KEY = "aronaLoggedIn";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  browserLocalPersistence,
+  getAuth,
+  onAuthStateChanged,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signOut,
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBivbzTE-k2iJSThBmWR6hD7TD1b7SwGHI",
+  authDomain: "arona--login.firebaseapp.com",
+  projectId: "arona--login",
+  storageBucket: "arona--login.firebasestorage.app",
+  messagingSenderId: "809476154588",
+  appId: "1:809476154588:web:94f4f8a576a189aa0a0019",
+  measurementId: "G-KG5YGM5FCW",
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
 const INCOME_STORAGE_KEY = "aronaIncomeRecords";
 const EXPENSES_STORAGE_KEY = "aronaExpenseRecords";
 const BANK_ACCOUNTS_STORAGE_KEY = "aronaBankAccounts";
@@ -79,6 +98,21 @@ function showLogin() {
   passwordInput.type = "password";
   passwordToggle.textContent = "Show";
   usernameInput.focus();
+}
+
+function getAuthErrorMessage(errorCode) {
+  const messages = {
+    "auth/invalid-email": "ಸರಿಯಾದ Email address ನಮೂದಿಸಿ.",
+    "auth/user-disabled": "ಈ account disabled ಆಗಿದೆ.",
+    "auth/user-not-found": "ಈ Emailಗೆ registered account ಸಿಗಲಿಲ್ಲ.",
+    "auth/wrong-password": "Password ತಪ್ಪಾಗಿದೆ.",
+    "auth/invalid-credential": "Email ಅಥವಾ Password ತಪ್ಪಾಗಿದೆ.",
+    "auth/too-many-requests": "ಬಹಳ attempts ಆಗಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "auth/network-request-failed": "Internet connection ಪರಿಶೀಲಿಸಿ.",
+    "auth/operation-not-allowed": "Firebase Email/Password login enable ಆಗಿಲ್ಲ.",
+  };
+
+  return messages[errorCode] || "Login ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.";
 }
 
 function updateDate() {
@@ -1485,26 +1519,31 @@ function showToast(message) {
   }, 2400);
 }
 
-loginForm.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const username = usernameInput.value.trim();
+  const email = usernameInput.value.trim();
   const password = passwordInput.value;
 
-  if (!username || !password) {
-    loginError.textContent = "Username ಮತ್ತು Password ಎರಡನ್ನೂ ತುಂಬಿಸಿ.";
+  if (!loginForm.checkValidity()) {
+    loginForm.reportValidity();
     return;
   }
 
-  if (username !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
-    loginError.textContent = "Username ಅಥವಾ Password ತಪ್ಪಾಗಿದೆ.";
+  const submitButton = loginForm.querySelector("button[type='submit']");
+  submitButton.disabled = true;
+  submitButton.textContent = "Signing in...";
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    loginError.textContent = "";
+  } catch (error) {
+    loginError.textContent = getAuthErrorMessage(error.code);
     passwordInput.select();
-    return;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Login to ARONA";
   }
-
-  sessionStorage.setItem(SESSION_KEY, "true");
-  loginError.textContent = "";
-  showDashboard();
 });
 
 passwordToggle.addEventListener("click", () => {
@@ -1517,9 +1556,12 @@ passwordToggle.addEventListener("click", () => {
   );
 });
 
-logoutButton.addEventListener("click", () => {
-  sessionStorage.removeItem(SESSION_KEY);
-  showLogin();
+logoutButton.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showToast(getAuthErrorMessage(error.code));
+  }
 });
 
 document.querySelectorAll("[data-module]").forEach((button) => {
@@ -1965,8 +2007,16 @@ stockForm.addEventListener("submit", (event) => {
 reportMonthInput.value = getLocalDateValue().slice(0, 7);
 reportMonthInput.addEventListener("change", renderMonthlyReport);
 
-if (sessionStorage.getItem(SESSION_KEY) === "true") {
-  showDashboard();
-} else {
-  showLogin();
-}
+setPersistence(auth, browserLocalPersistence)
+  .then(() => {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    });
+  })
+  .catch((error) => {
+    loginError.textContent = getAuthErrorMessage(error.code);
+  });

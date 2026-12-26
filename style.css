@@ -186,7 +186,7 @@ button {
   box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
 }
 
-.demo-details {
+.auth-details {
   display: grid;
   gap: 5px;
   margin-top: 22px;
@@ -197,7 +197,7 @@ button {
   font-size: 13px;
 }
 
-.demo-details strong {
+.auth-details strong {
   color: var(--text);
 }
 
