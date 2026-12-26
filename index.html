@@ -1,0 +1,1287 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="kn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARONA Finance and Business Management Application">
+    <title>ARONA - Finance & Business Management</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <section id="login-page" class="login-page">
+      <div class="login-card">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1>ARONA</h1>
+            <p>Finance & Business Management</p>
+          </div>
+        </div>
+
+        <div class="login-heading">
+          <h2>Welcome back</h2>
+          <p>ನಿಮ್ಮ Business Dashboard ತೆರೆಯಲು Login ಮಾಡಿ.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="admin"
+            required
+          >
+
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+            >
+            <button id="password-toggle" type="button" aria-label="Show password">
+              Show
+            </button>
+          </div>
+
+          <p id="login-error" class="error-message" role="alert"></p>
+
+          <button class="primary-button" type="submit">Login to ARONA</button>
+        </form>
+
+        <div class="demo-details">
+          <strong>Demo Login</strong>
+          <span>Username: <b>admin</b></span>
+          <span>Password: <b>arona123</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard-page" class="dashboard-page hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small">A</div>
+          <span>ARONA</span>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <button class="nav-item active" type="button" data-module="Dashboard">
+            <span>⌂</span> Dashboard
+          </button>
+          <button class="nav-item" type="button" data-module="Income">
+            <span>↗</span> Income
+          </button>
+          <button class="nav-item" type="button" data-module="Expenses">
+            <span>↘</span> Expenses
+          </button>
+          <button class="nav-item" type="button" data-module="Bank Accounts">
+            <span>▤</span> Bank Accounts
+          </button>
+          <button class="nav-item" type="button" data-module="Cash">
+            <span>₹</span> Cash
+          </button>
+          <button class="nav-item" type="button" data-module="Wallet">
+            <span>◇</span> Wallet
+          </button>
+          <button class="nav-item" type="button" data-module="Transfers">
+            <span>⇄</span> Transfers
+          </button>
+          <button class="nav-item" type="button" data-module="Watch Business">
+            <span>◉</span> Watch Business
+          </button>
+          <button class="nav-item" type="button" data-module="Recharge Business">
+            <span>⚡</span> Recharge Business
+          </button>
+          <button class="nav-item" type="button" data-module="Stock Management">
+            <span>▦</span> Stock Management
+          </button>
+          <button class="nav-item" type="button" data-module="Monthly Reports">
+            <span>▥</span> Monthly Reports
+          </button>
+        </nav>
+
+        <button id="logout-button" class="logout-button" type="button">
+          <span>↪</span> Logout
+        </button>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <p id="current-date" class="current-date"></p>
+            <h2>Namaskara, Admin</h2>
+            <p>ಇಂದು ನಿಮ್ಮ Business Finance Summary.</p>
+          </div>
+          <div class="profile">
+            <div class="profile-avatar">A</div>
+            <div>
+              <strong>Admin</strong>
+              <span>ARONA User</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Financial summary">
+          <article class="summary-card income">
+            <div class="summary-icon">↗</div>
+            <div>
+              <p>Total Income</p>
+              <h3>₹ 1,25,000</h3>
+              <span>Demo data</span>
+            </div>
+          </article>
+
+          <article class="summary-card expense">
+            <div class="summary-icon">↘</div>
+            <div>
+              <p>Total Expenses</p>
+              <h3>₹ 78,500</h3>
+              <span>Demo data</span>
+            </div>
+          </article>
+
+          <article class="summary-card balance">
+            <div class="summary-icon">₹</div>
+            <div>
+              <p>Current Balance</p>
+              <h3>₹ 46,500</h3>
+              <span>Demo data</span>
+            </div>
+          </article>
+
+          <article class="summary-card profit">
+            <div class="summary-icon">%</div>
+            <div>
+              <p>Net Profit</p>
+              <h3>37.2%</h3>
+              <span>Demo data</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel cash-flow">
+            <div class="panel-heading">
+              <div>
+                <h3>Cash Flow</h3>
+                <p>Monthly income and expense overview</p>
+              </div>
+              <span class="status-badge">Demo</span>
+            </div>
+            <div class="bar-chart" aria-label="Demo cash flow chart">
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 72%"></span>
+                <small>Jan</small>
+              </div>
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 86%"></span>
+                <small>Feb</small>
+              </div>
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 64%"></span>
+                <small>Mar</small>
+              </div>
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 92%"></span>
+                <small>Apr</small>
+              </div>
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 78%"></span>
+                <small>May</small>
+              </div>
+              <div class="chart-column">
+                <span class="bar income-bar" style="height: 96%"></span>
+                <small>Jun</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel quick-actions">
+            <div class="panel-heading">
+              <div>
+                <h3>Quick Actions</h3>
+                <p>ಮುಂದಿನ ಹಂತಗಳಲ್ಲಿ ಈ Actions ಕೆಲಸ ಮಾಡುತ್ತವೆ.</p>
+              </div>
+            </div>
+            <button type="button" data-module="Add Income">+ Add Income</button>
+            <button type="button" data-module="Add Expense">- Add Expense</button>
+            <button type="button" data-module="Transfer Money">⇄ Transfer Money</button>
+          </article>
+        </section>
+
+        <section class="panel activity-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent Activity</h3>
+              <p>Dashboard Preview - actual data next phase</p>
+            </div>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <span class="activity-icon income">↗</span>
+              <div>
+                <strong>Income added</strong>
+                <small>Demo entry - ₹ 25,000</small>
+              </div>
+              <time>Today</time>
+            </div>
+            <div class="activity-item">
+              <span class="activity-icon expense">↘</span>
+              <div>
+                <strong>Expense recorded</strong>
+                <small>Demo entry - ₹ 8,500</small>
+              </div>
+              <time>Yesterday</time>
+            </div>
+          </div>
+        </section>
+
+        <section id="income-module" class="income-module hidden" aria-labelledby="income-title">
+          <div class="income-heading">
+            <div>
+              <h2 id="income-title">Income</h2>
+              <p>ನಿಮ್ಮ ಆದಾಯದ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel income-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Income</h3>
+                <p>ಆದಾಯದ ದಿನಾಂಕ, ವರ್ಗ ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="income-form" class="income-form">
+              <div class="income-field">
+                <label for="income-date">Date</label>
+                <input id="income-date" name="date" type="date" required>
+              </div>
+              <div class="income-field">
+                <label for="income-category">Category</label>
+                <select id="income-category" name="category" required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Services">Services</option>
+                  <option value="Salary">Salary</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="income-field income-description-field">
+                <label for="income-description">Description</label>
+                <input
+                  id="income-description"
+                  name="description"
+                  type="text"
+                  maxlength="200"
+                  placeholder="ಆದಾಯದ ವಿವರಣೆ"
+                  required
+                >
+              </div>
+              <div class="income-field">
+                <label for="income-amount">Amount (₹)</label>
+                <input
+                  id="income-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button income-submit" type="submit">Add Income</button>
+            </form>
+          </section>
+
+          <section class="panel income-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Income</h3>
+                <p>ಉಳಿಸಿದ ಆದಾಯದ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="income-table-wrap">
+              <table class="income-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="income-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="expenses-module" class="expenses-module hidden" aria-labelledby="expenses-title">
+          <div class="expenses-heading">
+            <div>
+              <h2 id="expenses-title">Expenses</h2>
+              <p>ನಿಮ್ಮ ಖರ್ಚಿನ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel expenses-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Expense</h3>
+                <p>ಖರ್ಚಿನ ದಿನಾಂಕ, ವರ್ಗ ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="expenses-form" class="expenses-form">
+              <div class="expenses-field">
+                <label for="expense-date">Date</label>
+                <input id="expense-date" name="date" type="date" required>
+              </div>
+              <div class="expenses-field">
+                <label for="expense-category">Category</label>
+                <select id="expense-category" name="category" required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Rent">Rent</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Salaries">Salaries</option>
+                  <option value="Supplies">Supplies</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="expenses-field">
+                <label for="expense-description">Description</label>
+                <input
+                  id="expense-description"
+                  name="description"
+                  type="text"
+                  maxlength="200"
+                  placeholder="ಖರ್ಚಿನ ವಿವರಣೆ"
+                  required
+                >
+              </div>
+              <div class="expenses-field">
+                <label for="expense-amount">Amount (₹)</label>
+                <input
+                  id="expense-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button expenses-submit" type="submit">Add Expense</button>
+            </form>
+          </section>
+
+          <section class="panel expenses-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Expenses</h3>
+                <p>ಉಳಿಸಿದ ಖರ್ಚಿನ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="expenses-table-wrap">
+              <table class="expenses-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="bank-accounts-module" class="bank-accounts-module hidden" aria-labelledby="bank-accounts-title">
+          <div class="bank-accounts-heading">
+            <div>
+              <h2 id="bank-accounts-title">Bank Accounts</h2>
+              <p>ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗಳ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel bank-account-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Bank Account</h3>
+                <p>ಖಾತೆಯ ವಿವರಗಳು ಮತ್ತು ಆರಂಭಿಕ ಬಾಕಿಯನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="bank-account-form" class="bank-account-form">
+              <div class="bank-account-field">
+                <label for="bank-name">Bank Name</label>
+                <input id="bank-name" name="bankName" type="text" maxlength="100" required>
+              </div>
+              <div class="bank-account-field">
+                <label for="account-number">Account Number</label>
+                <input
+                  id="account-number"
+                  name="accountNumber"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="34"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+              <div class="bank-account-field">
+                <label for="account-holder">Account Holder Name</label>
+                <input id="account-holder" name="accountHolder" type="text" maxlength="100" required>
+              </div>
+              <div class="bank-account-field">
+                <label for="account-type">Account Type</label>
+                <select id="account-type" name="accountType" required>
+                  <option value="">ಖಾತೆ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Savings">Savings</option>
+                  <option value="Current">Current</option>
+                  <option value="Business">Business</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="bank-account-field">
+                <label for="opening-balance">Opening Balance (₹)</label>
+                <input
+                  id="opening-balance"
+                  name="openingBalance"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button bank-account-submit" type="submit">Add Bank Account</button>
+            </form>
+          </section>
+
+          <section class="panel bank-account-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Bank Accounts</h3>
+                <p>ಉಳಿಸಿದ ಬ್ಯಾಂಕ್ ಖಾತೆಗಳ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="bank-account-table-wrap">
+              <table class="bank-account-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Bank Name</th>
+                    <th scope="col">Account Number</th>
+                    <th scope="col">Account Holder</th>
+                    <th scope="col">Account Type</th>
+                    <th scope="col">Opening Balance</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bank-account-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="cash-module" class="cash-module hidden" aria-labelledby="cash-title">
+          <div class="cash-heading">
+            <div>
+              <h2 id="cash-title">Cash</h2>
+              <p>ನಗದು ವ್ಯವಹಾರದ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel cash-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Cash Entry</h3>
+                <p>ನಗದು ದಾಖಲೆಗಾಗಿ ದಿನಾಂಕ, ವರ್ಗ ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="cash-form" class="cash-form">
+              <div class="cash-field">
+                <label for="cash-date">Date</label>
+                <input id="cash-date" name="date" type="date" required>
+              </div>
+              <div class="cash-field">
+                <label for="cash-category">Category</label>
+                <select id="cash-category" name="category" required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Cash In">Cash In</option>
+                  <option value="Cash Out">Cash Out</option>
+                  <option value="Petty Cash">Petty Cash</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="cash-field">
+                <label for="cash-description">Description</label>
+                <input
+                  id="cash-description"
+                  name="description"
+                  type="text"
+                  maxlength="200"
+                  placeholder="ನಗದು ವ್ಯವಹಾರದ ವಿವರಣೆ"
+                  required
+                >
+              </div>
+              <div class="cash-field">
+                <label for="cash-amount">Amount (₹)</label>
+                <input
+                  id="cash-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button cash-submit" type="submit">Add Cash Entry</button>
+            </form>
+          </section>
+
+          <section class="panel cash-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Cash Records</h3>
+                <p>ಉಳಿಸಿದ ನಗದು ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="cash-table-wrap">
+              <table class="cash-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cash-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="wallet-module" class="wallet-module hidden" aria-labelledby="wallet-title">
+          <div class="wallet-heading">
+            <div>
+              <h2 id="wallet-title">Wallet</h2>
+              <p>ನಿಮ್ಮ Wallet ವ್ಯವಹಾರದ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel wallet-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Wallet Entry</h3>
+                <p>Wallet ದಿನಾಂಕ, ಹೆಸರು, ವಿವರಣೆ ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="wallet-form" class="wallet-form">
+              <div class="wallet-field">
+                <label for="wallet-date">Date</label>
+                <input id="wallet-date" name="date" type="date" required>
+              </div>
+              <div class="wallet-field">
+                <label for="wallet-name">Wallet Name</label>
+                <input id="wallet-name" name="walletName" type="text" maxlength="100" required>
+              </div>
+              <div class="wallet-field">
+                <label for="wallet-description">Description</label>
+                <input
+                  id="wallet-description"
+                  name="description"
+                  type="text"
+                  maxlength="200"
+                  placeholder="Wallet ವ್ಯವಹಾರದ ವಿವರಣೆ"
+                  required
+                >
+              </div>
+              <div class="wallet-field">
+                <label for="wallet-amount">Amount (₹)</label>
+                <input
+                  id="wallet-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button wallet-submit" type="submit">Add Wallet Entry</button>
+            </form>
+          </section>
+
+          <section class="panel wallet-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Wallet Records</h3>
+                <p>ಉಳಿಸಿದ Wallet ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="wallet-table-wrap">
+              <table class="wallet-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Wallet Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="wallet-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="transfers-module" class="transfers-module hidden" aria-labelledby="transfers-title">
+          <div class="transfers-heading">
+            <div>
+              <h2 id="transfers-title">Transfers</h2>
+              <p>ಖಾತೆಗಳ ನಡುವಿನ ವರ್ಗಾವಣೆ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel transfer-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Transfer</h3>
+                <p>ವರ್ಗಾವಣೆಯ ದಿನಾಂಕ, ಖಾತೆಗಳು ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="transfer-form" class="transfer-form">
+              <div class="transfer-field">
+                <label for="transfer-date">Transfer Date</label>
+                <input id="transfer-date" name="date" type="date" required>
+              </div>
+              <div class="transfer-field">
+                <label for="from-account">From Account</label>
+                <input id="from-account" name="fromAccount" type="text" maxlength="100" required>
+              </div>
+              <div class="transfer-field">
+                <label for="to-account">To Account</label>
+                <input id="to-account" name="toAccount" type="text" maxlength="100" required>
+              </div>
+              <div class="transfer-field">
+                <label for="transfer-description">Description</label>
+                <input
+                  id="transfer-description"
+                  name="description"
+                  type="text"
+                  maxlength="200"
+                  placeholder="ವರ್ಗಾವಣೆಯ ವಿವರಣೆ"
+                  required
+                >
+              </div>
+              <div class="transfer-field">
+                <label for="transfer-amount">Amount (₹)</label>
+                <input
+                  id="transfer-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button transfer-submit" type="submit">Add Transfer</button>
+            </form>
+          </section>
+
+          <section class="panel transfer-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Transfers</h3>
+                <p>ಉಳಿಸಿದ ವರ್ಗಾವಣೆ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="transfer-table-wrap">
+              <table class="transfer-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">From Account</th>
+                    <th scope="col">To Account</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transfer-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="watch-business-module" class="watch-business-module hidden" aria-labelledby="watch-business-title">
+          <div class="watch-business-heading">
+            <div>
+              <h2 id="watch-business-title">Watch Business</h2>
+              <p>ನೀವು ಗಮನಿಸುತ್ತಿರುವ ವ್ಯವಹಾರಗಳ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel watched-business-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Business</h3>
+                <p>ವ್ಯವಹಾರದ ಸಂಪರ್ಕ ಮತ್ತು ಮಾಸಿಕ ಆದಾಯದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="watched-business-form" class="watched-business-form">
+              <div class="watched-business-field">
+                <label for="business-name">Business Name</label>
+                <input id="business-name" name="businessName" type="text" maxlength="120" required>
+              </div>
+              <div class="watched-business-field">
+                <label for="owner-name">Owner Name</label>
+                <input id="owner-name" name="ownerName" type="text" maxlength="120" required>
+              </div>
+              <div class="watched-business-field">
+                <label for="business-category">Category</label>
+                <select id="business-category" name="category" required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Retail">Retail</option>
+                  <option value="Services">Services</option>
+                  <option value="Food & Beverage">Food &amp; Beverage</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="watched-business-field">
+                <label for="business-contact">Contact Number</label>
+                <input
+                  id="business-contact"
+                  name="contactNumber"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="20"
+                  required
+                >
+              </div>
+              <div class="watched-business-field">
+                <label for="monthly-revenue">Monthly Revenue (₹)</label>
+                <input
+                  id="monthly-revenue"
+                  name="monthlyRevenue"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <button class="primary-button watched-business-submit" type="submit">Add Business</button>
+            </form>
+          </section>
+
+          <section class="panel watched-business-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Businesses</h3>
+                <p>ಉಳಿಸಿದ ವ್ಯವಹಾರಗಳ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="watched-business-table-wrap">
+              <table class="watched-business-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Business Name</th>
+                    <th scope="col">Owner Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Contact Number</th>
+                    <th scope="col">Monthly Revenue</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="watched-business-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="recharge-business-module" class="recharge-business-module hidden" aria-labelledby="recharge-business-title">
+          <div class="recharge-business-heading">
+            <div>
+              <h2 id="recharge-business-title">Recharge Business</h2>
+              <p>ವ್ಯವಹಾರದ ರೀಚಾರ್ಜ್ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel recharge-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Recharge</h3>
+                <p>ವ್ಯವಹಾರ, ರೀಚಾರ್ಜ್ ಪ್ರಕಾರ ಮತ್ತು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="recharge-form" class="recharge-form">
+              <div class="recharge-field">
+                <label for="recharge-business-name">Business Name</label>
+                <input
+                  id="recharge-business-name"
+                  name="businessName"
+                  type="text"
+                  maxlength="120"
+                  required
+                >
+              </div>
+              <div class="recharge-field">
+                <label for="recharge-type">Recharge Type</label>
+                <select id="recharge-type" name="rechargeType" required>
+                  <option value="">ರೀಚಾರ್ಜ್ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Mobile">Mobile</option>
+                  <option value="DTH">DTH</option>
+                  <option value="Data">Data</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="recharge-field">
+                <label for="recharge-number">Mobile/Account Number</label>
+                <input
+                  id="recharge-number"
+                  name="mobileAccountNumber"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="34"
+                  required
+                >
+              </div>
+              <div class="recharge-field">
+                <label for="recharge-amount">Amount (₹)</label>
+                <input
+                  id="recharge-amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <div class="recharge-field">
+                <label for="recharge-date">Date</label>
+                <input id="recharge-date" name="date" type="date" required>
+              </div>
+              <button class="primary-button recharge-submit" type="submit">Add Recharge</button>
+            </form>
+          </section>
+
+          <section class="panel recharge-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Recharge Records</h3>
+                <p>ಉಳಿಸಿದ ರೀಚಾರ್ಜ್ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="recharge-table-wrap">
+              <table class="recharge-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Business Name</th>
+                    <th scope="col">Recharge Type</th>
+                    <th scope="col">Mobile/Account Number</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recharge-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="stock-management-module" class="stock-management-module hidden" aria-labelledby="stock-management-title">
+          <div class="stock-management-heading">
+            <div>
+              <h2 id="stock-management-title">Stock Management</h2>
+              <p>ಉತ್ಪನ್ನಗಳ ಸ್ಟಾಕ್ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.</p>
+            </div>
+          </div>
+
+          <section class="panel stock-form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add Stock</h3>
+                <p>ಉತ್ಪನ್ನ, ಪ್ರಮಾಣ, ಬೆಲೆ ಮತ್ತು ಪೂರೈಕೆದಾರರ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.</p>
+              </div>
+            </div>
+            <form id="stock-form" class="stock-form">
+              <div class="stock-field">
+                <label for="stock-product-name">Product Name</label>
+                <input id="stock-product-name" name="productName" type="text" maxlength="120" required>
+              </div>
+              <div class="stock-field">
+                <label for="stock-category">Category</label>
+                <select id="stock-category" name="category" required>
+                  <option value="">ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Food & Beverage">Food &amp; Beverage</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Supplies">Supplies</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="stock-field">
+                <label for="stock-quantity">Quantity</label>
+                <input
+                  id="stock-quantity"
+                  name="quantity"
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  placeholder="0"
+                  required
+                >
+              </div>
+              <div class="stock-field">
+                <label for="stock-unit-price">Unit Price (₹)</label>
+                <input
+                  id="stock-unit-price"
+                  name="unitPrice"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                >
+              </div>
+              <div class="stock-field">
+                <label for="stock-supplier">Supplier</label>
+                <input id="stock-supplier" name="supplier" type="text" maxlength="120" required>
+              </div>
+              <div class="stock-field">
+                <label for="stock-date">Date</label>
+                <input id="stock-date" name="date" type="date" required>
+              </div>
+              <button class="primary-button stock-submit" type="submit">Add Stock</button>
+            </form>
+          </section>
+
+          <section class="panel stock-records-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Saved Stock Records</h3>
+                <p>ಉಳಿಸಿದ ಸ್ಟಾಕ್ ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <div class="stock-table-wrap">
+              <table class="stock-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Product Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Unit Price</th>
+                    <th scope="col">Supplier</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-records"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="monthly-reports-module" class="monthly-reports-module hidden" aria-labelledby="monthly-reports-title">
+          <div class="monthly-reports-heading">
+            <div>
+              <h2 id="monthly-reports-title">Monthly Reports</h2>
+              <p>ಆಯ್ದ ತಿಂಗಳ ಹಣಕಾಸು ಮತ್ತು ವ್ಯವಹಾರ ದಾಖಲೆಗಳ ವರದಿ.</p>
+            </div>
+            <div class="report-month-field">
+              <label for="report-month">Select Month</label>
+              <input id="report-month" type="month" required>
+            </div>
+          </div>
+
+          <section class="summary-grid report-summary-grid" aria-label="Monthly financial summary">
+            <article class="summary-card income">
+              <div class="summary-icon">↗</div>
+              <div>
+                <p>Monthly Income</p>
+                <h3 id="monthly-income">—</h3>
+                <span>Income ಮತ್ತು Cash In</span>
+              </div>
+            </article>
+            <article class="summary-card expense">
+              <div class="summary-icon">↘</div>
+              <div>
+                <p>Monthly Expenses</p>
+                <h3 id="monthly-expenses">—</h3>
+                <span>Expenses ಮತ್ತು Cash Out</span>
+              </div>
+            </article>
+            <article class="summary-card balance">
+              <div class="summary-icon">₹</div>
+              <div>
+                <p>Net Balance</p>
+                <h3 id="monthly-net-balance">—</h3>
+                <span>Income − Expenses</span>
+              </div>
+            </article>
+            <article class="summary-card profit">
+              <div class="summary-icon">#</div>
+              <div>
+                <p>Record Count</p>
+                <h3 id="monthly-record-count">—</h3>
+                <span>ಆಯ್ದ ತಿಂಗಳ ದಾಖಲೆಗಳು</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel monthly-report-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Monthly Records</h3>
+                <p>ಆಯ್ದ ತಿಂಗಳ ದಿನಾಂಕ ಹೊಂದಿರುವ ಎಲ್ಲಾ module ದಾಖಲೆಗಳು.</p>
+              </div>
+            </div>
+            <p class="report-calculation-note">
+              Monthly totals‌ನಲ್ಲಿ Income, Expenses ಮತ್ತು Cash In/Out ಮಾತ್ರ ಲೆಕ್ಕವಾಗುತ್ತವೆ.
+              Transfers ಒಳಗಿನ ವರ್ಗಾವಣೆ; ಉಳಿದ ಮೊತ್ತಗಳು ವರದಿ ದಾಖಲೆಗಳಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತವೆ.
+            </p>
+            <div class="monthly-report-table-wrap">
+              <table class="monthly-report-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Module</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Record</th>
+                    <th scope="col">Amount / Value</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-report-records"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel report-snapshots-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Current Snapshots</h3>
+                <p>ದಿನಾಂಕವಿಲ್ಲದ Bank Accounts ಮತ್ತು Watch Business ದಾಖಲೆಗಳು; monthly totals/count‌ಗೆ ಸೇರುವುದಿಲ್ಲ.</p>
+              </div>
+            </div>
+            <div class="monthly-report-table-wrap">
+              <table class="monthly-report-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Module</th>
+                    <th scope="col">Record</th>
+                    <th scope="col">Current Value</th>
+                  </tr>
+                </thead>
+                <tbody id="report-snapshots"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <p id="toast" class="toast" role="status"></p>
+      </main>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
