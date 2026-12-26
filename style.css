@@ -1779,6 +1779,54 @@ button {
     padding: 26px 20px;
   }
 
+  @media print {
+    body {
+      background: #fff;
+    }
+
+    .dashboard-page {
+      display: block;
+    }
+
+    .sidebar,
+    .dashboard-header,
+    .report-export-actions,
+    .toast {
+      display: none !important;
+    }
+
+    .dashboard-main {
+      padding: 0;
+    }
+
+    .monthly-reports-module {
+      display: block !important;
+    }
+
+    .panel,
+    .summary-card {
+      break-inside: avoid;
+      box-shadow: none;
+    }
+
+    .report-month-field {
+      margin: 0;
+    }
+
+    .monthly-report-table-wrap {
+      overflow: visible;
+    }
+
+    .monthly-report-table {
+      font-size: 11px;
+    }
+
+    .monthly-report-table th,
+    .monthly-report-table td {
+      white-space: normal;
+    }
+  }
+
   .sidebar nav {
     grid-template-columns: 1fr;
   }

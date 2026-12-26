@@ -1803,17 +1803,8 @@ function renderMonthlyReport() {
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast("CSV report download ಆಗಿದೆ.");
-  }
-
-  function escapeHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
   }
 
   function exportMonthlyPdf() {
@@ -1822,66 +1813,7 @@ function renderMonthlyReport() {
       return;
     }
 
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) {
-      showToast("PDF window block ಆಗಿದೆ. Popup permission enable ಮಾಡಿ.");
-      return;
-    }
-    printWindow.opener = null;
-
-    const tableRows = currentMonthlyReportRows
-      .map((record) => `
-        <tr>
-          <td>${escapeHtml(record.module)}</td>
-          <td>${escapeHtml(record.date)}</td>
-          <td>${escapeHtml(record.details)}</td>
-          <td>${escapeHtml(formatReportCurrency(record.value))}</td>
-        </tr>
-      `)
-      .join("");
-
-    printWindow.document.write(`
-      <!doctype html>
-      <html lang="kn">
-        <head>
-          <meta charset="utf-8">
-          <title>ARONA Monthly Report - ${escapeHtml(currentMonthlyReportSummary.month)}</title>
-          <style>
-            body { margin: 32px; color: #172033; font-family: Arial, sans-serif; }
-            h1 { margin-bottom: 4px; }
-            p { color: #697386; }
-            .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
-            .card { padding: 14px; border: 1px solid #dbe2ec; border-radius: 8px; }
-            .card span { display: block; color: #697386; font-size: 12px; }
-            .card strong { display: block; margin-top: 6px; font-size: 18px; }
-            table { width: 100%; border-collapse: collapse; }
-            th, td { padding: 9px; border: 1px solid #dbe2ec; text-align: left; vertical-align: top; }
-            th { background: #eef2ff; }
-            @media print {
-              body { margin: 12mm; }
-              .summary { break-inside: avoid; }
-              tr { break-inside: avoid; }
-            }
-          </style>
-        </head>
-        <body>
-          <h1>ARONA Monthly Report</h1>
-          <p>Month: ${escapeHtml(currentMonthlyReportSummary.month)}</p>
-          <section class="summary">
-            <div class="card"><span>Monthly Income</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.income))}</strong></div>
-            <div class="card"><span>Monthly Expenses</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.expenses))}</strong></div>
-            <div class="card"><span>Net Balance</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.netBalance))}</strong></div>
-            <div class="card"><span>Record Count</span><strong>${currentMonthlyReportSummary.recordCount}</strong></div>
-          </section>
-          <table>
-            <thead><tr><th>Module</th><th>Date</th><th>Record</th><th>Amount / Value</th></tr></thead>
-            <tbody>${tableRows}</tbody>
-          </table>
-          <script>window.onload = () => window.print();<\/script>
-        </body>
-      </html>
-    `);
-    printWindow.document.close();
+    window.print();
     showToast("PDF print dialog ತೆರೆಯುತ್ತಿದೆ. Save as PDF ಆಯ್ಕೆಮಾಡಿ.");
   }
 
