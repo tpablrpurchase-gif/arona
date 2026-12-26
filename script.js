@@ -319,13 +319,6 @@ function renderDashboardData() {
   renderDashboardRecentActivity(incomeRecords, expenseRecords);
 }
 
-window.__aronaDashboardDebug = () => ({
-  incomeRecords: getIncomeRecords(),
-  expenseRecords: getExpenseRecords(),
-  incomeText: dashboardIncomeTotal.textContent,
-  expenseText: dashboardExpenseTotal.textContent,
-});
-
 function renderDashboardCashFlow(incomeRecords, expenseRecords) {
   dashboardCashFlow.replaceChildren();
 
