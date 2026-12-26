@@ -101,6 +101,8 @@ const monthlyNetBalance = document.getElementById("monthly-net-balance");
 const monthlyRecordCount = document.getElementById("monthly-record-count");
 const monthlyReportRecordsBody = document.getElementById("monthly-report-records");
 const reportSnapshotsBody = document.getElementById("report-snapshots");
+const exportCsvButton = document.getElementById("export-csv");
+const exportPdfButton = document.getElementById("export-pdf");
 const dashboardIncomeTotal = document.getElementById("dashboard-income");
 const dashboardExpenseTotal = document.getElementById("dashboard-expenses");
 const dashboardBalance = document.getElementById("dashboard-balance");
@@ -111,6 +113,8 @@ let cloudUnsubscribe = null;
 let cloudWriteTimer = null;
 let isApplyingCloudSnapshot = false;
 let cloudWriteInProgress = false;
+let currentMonthlyReportRows = [];
+let currentMonthlyReportSummary = null;
 
 function getAronaStorageValues() {
   return ARONA_STORAGE_KEYS.reduce((values, key) => {
@@ -1637,6 +1641,8 @@ function renderMonthlyReport() {
   }
 
   const rows = [];
+  currentMonthlyReportRows = [];
+  currentMonthlyReportSummary = null;
   const monthlyIncomeRecords = incomeRecords.filter((record) =>
     record.date.slice(0, 7) === selectedMonth
   );
@@ -1732,6 +1738,14 @@ function renderMonthlyReport() {
   monthlyExpensesTotal.textContent = formatReportCurrency(totalExpenses);
   monthlyNetBalance.textContent = formatReportCurrency(totalIncome - totalExpenses);
   monthlyRecordCount.textContent = String(rows.length);
+  currentMonthlyReportRows = rows;
+  currentMonthlyReportSummary = {
+    month: selectedMonth,
+    income: totalIncome,
+    expenses: totalExpenses,
+    netBalance: totalIncome - totalExpenses,
+    recordCount: rows.length,
+  };
 
   if (rows.length === 0) {
     appendReportMessage(monthlyReportRecordsBody, "ಆಯ್ದ ತಿಂಗಳಲ್ಲಿ ದಾಖಲೆಗಳಿಲ್ಲ.", 4);
@@ -1745,6 +1759,134 @@ function renderMonthlyReport() {
       ]);
     });
   }
+
+  function escapeCsvValue(value) {
+    let text = String(value ?? "");
+    if (/^[=+\-@]/.test(text)) {
+      text = `'${text}`;
+    }
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function downloadMonthlyCsv() {
+    if (!currentMonthlyReportSummary || currentMonthlyReportRows.length === 0) {
+      showToast("Export ಮಾಡಲು selected month ನಲ್ಲಿ ದಾಖಲೆಗಳಿಲ್ಲ.");
+      return;
+    }
+
+    const csvRows = [
+      ["ARONA Monthly Report", currentMonthlyReportSummary.month],
+      ["Monthly Income", currentMonthlyReportSummary.income],
+      ["Monthly Expenses", currentMonthlyReportSummary.expenses],
+      ["Net Balance", currentMonthlyReportSummary.netBalance],
+      ["Record Count", currentMonthlyReportSummary.recordCount],
+      [],
+      ["Module", "Date", "Record", "Amount / Value"],
+      ...currentMonthlyReportRows.map((record) => [
+        record.module,
+        record.date,
+        record.details,
+        record.value,
+      ]),
+    ];
+
+    const csv = csvRows
+      .map((row) => row.map(escapeCsvValue).join(","))
+      .join("\r\n");
+    const blob = new Blob([`\ufeff${csv}`], {
+      type: "text/csv;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `ARONA-${currentMonthlyReportSummary.month}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast("CSV report download ಆಗಿದೆ.");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function exportMonthlyPdf() {
+    if (!currentMonthlyReportSummary || currentMonthlyReportRows.length === 0) {
+      showToast("PDF export ಮಾಡಲು selected month ನಲ್ಲಿ ದಾಖಲೆಗಳಿಲ್ಲ.");
+      return;
+    }
+
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      showToast("PDF window block ಆಗಿದೆ. Popup permission enable ಮಾಡಿ.");
+      return;
+    }
+    printWindow.opener = null;
+
+    const tableRows = currentMonthlyReportRows
+      .map((record) => `
+        <tr>
+          <td>${escapeHtml(record.module)}</td>
+          <td>${escapeHtml(record.date)}</td>
+          <td>${escapeHtml(record.details)}</td>
+          <td>${escapeHtml(formatReportCurrency(record.value))}</td>
+        </tr>
+      `)
+      .join("");
+
+    printWindow.document.write(`
+      <!doctype html>
+      <html lang="kn">
+        <head>
+          <meta charset="utf-8">
+          <title>ARONA Monthly Report - ${escapeHtml(currentMonthlyReportSummary.month)}</title>
+          <style>
+            body { margin: 32px; color: #172033; font-family: Arial, sans-serif; }
+            h1 { margin-bottom: 4px; }
+            p { color: #697386; }
+            .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+            .card { padding: 14px; border: 1px solid #dbe2ec; border-radius: 8px; }
+            .card span { display: block; color: #697386; font-size: 12px; }
+            .card strong { display: block; margin-top: 6px; font-size: 18px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 9px; border: 1px solid #dbe2ec; text-align: left; vertical-align: top; }
+            th { background: #eef2ff; }
+            @media print {
+              body { margin: 12mm; }
+              .summary { break-inside: avoid; }
+              tr { break-inside: avoid; }
+            }
+          </style>
+        </head>
+        <body>
+          <h1>ARONA Monthly Report</h1>
+          <p>Month: ${escapeHtml(currentMonthlyReportSummary.month)}</p>
+          <section class="summary">
+            <div class="card"><span>Monthly Income</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.income))}</strong></div>
+            <div class="card"><span>Monthly Expenses</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.expenses))}</strong></div>
+            <div class="card"><span>Net Balance</span><strong>${escapeHtml(formatReportCurrency(currentMonthlyReportSummary.netBalance))}</strong></div>
+            <div class="card"><span>Record Count</span><strong>${currentMonthlyReportSummary.recordCount}</strong></div>
+          </section>
+          <table>
+            <thead><tr><th>Module</th><th>Date</th><th>Record</th><th>Amount / Value</th></tr></thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+          <script>window.onload = () => window.print();<\/script>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+    showToast("PDF print dialog ತೆರೆಯುತ್ತಿದೆ. Save as PDF ಆಯ್ಕೆಮಾಡಿ.");
+  }
+
+  window.downloadMonthlyCsv = downloadMonthlyCsv;
+  window.exportMonthlyPdf = exportMonthlyPdf;
 
   let snapshotCount = 0;
   bankAccounts.forEach((account) => {
@@ -2265,6 +2407,8 @@ stockForm.addEventListener("submit", (event) => {
 
 reportMonthInput.value = getLocalDateValue().slice(0, 7);
 reportMonthInput.addEventListener("change", renderMonthlyReport);
+exportCsvButton.addEventListener("click", () => window.downloadMonthlyCsv());
+exportPdfButton.addEventListener("click", () => window.exportMonthlyPdf());
 
 setPersistence(auth, browserLocalPersistence)
   .then(() => {
