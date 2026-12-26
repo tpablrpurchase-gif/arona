@@ -7,6 +7,13 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  doc,
+  getFirestore,
+  onSnapshot,
+  serverTimestamp,
+  setDoc,
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBivbzTE-k2iJSThBmWR6hD7TD1b7SwGHI",
@@ -20,6 +27,18 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
+const firestore = getFirestore(firebaseApp);
+const ARONA_STORAGE_KEYS = [
+  "aronaIncomeRecords",
+  "aronaExpenseRecords",
+  "aronaBankAccounts",
+  "aronaCashRecords",
+  "aronaWalletRecords",
+  "aronaTransferRecords",
+  "aronaWatchedBusinesses",
+  "aronaRechargeBusinesses",
+  "aronaStockRecords",
+];
 const INCOME_STORAGE_KEY = "aronaIncomeRecords";
 const EXPENSES_STORAGE_KEY = "aronaExpenseRecords";
 const BANK_ACCOUNTS_STORAGE_KEY = "aronaBankAccounts";
@@ -82,6 +101,100 @@ const monthlyNetBalance = document.getElementById("monthly-net-balance");
 const monthlyRecordCount = document.getElementById("monthly-record-count");
 const monthlyReportRecordsBody = document.getElementById("monthly-report-records");
 const reportSnapshotsBody = document.getElementById("report-snapshots");
+let cloudUnsubscribe = null;
+let cloudWriteTimer = null;
+let isApplyingCloudSnapshot = false;
+let cloudWriteInProgress = false;
+
+function getAronaStorageValues() {
+  return ARONA_STORAGE_KEYS.reduce((values, key) => {
+    const value = localStorage.getItem(key);
+    if (value !== null) {
+      values[key] = value;
+    }
+    return values;
+  }, {});
+}
+
+function applyCloudStorageValues(values) {
+  isApplyingCloudSnapshot = true;
+  ARONA_STORAGE_KEYS.forEach((key) => {
+    if (Object.prototype.hasOwnProperty.call(values, key)) {
+      localStorage.setItem(key, values[key]);
+    } else {
+      localStorage.removeItem(key);
+    }
+  });
+  isApplyingCloudSnapshot = false;
+}
+
+async function writeCloudStorageValues() {
+  if (!auth.currentUser || cloudWriteInProgress) {
+    return;
+  }
+
+  cloudWriteInProgress = true;
+  try {
+    const cloudDataRef = doc(
+      firestore,
+      "users",
+      auth.currentUser.uid,
+      "app",
+      "data",
+    );
+    await setDoc(cloudDataRef, {
+      values: getAronaStorageValues(),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    showToast("Cloud data save ಆಗಲಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ.");
+  } finally {
+    cloudWriteInProgress = false;
+  }
+}
+
+function queueCloudStorageWrite() {
+  window.clearTimeout(cloudWriteTimer);
+  cloudWriteTimer = window.setTimeout(writeCloudStorageValues, 250);
+}
+
+function startCloudStorageSync(user) {
+  if (cloudUnsubscribe) {
+    cloudUnsubscribe();
+  }
+
+  const cloudDataRef = doc(firestore, "users", user.uid, "app", "data");
+  cloudUnsubscribe = onSnapshot(
+    cloudDataRef,
+    async (snapshot) => {
+      if (!snapshot.exists()) {
+        await writeCloudStorageValues();
+        return;
+      }
+
+      const values = snapshot.data().values;
+      if (values && typeof values === "object") {
+        applyCloudStorageValues(values);
+      }
+    },
+    () => {
+      showToast("Cloud data load ಆಗಲಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ.");
+    },
+  );
+}
+
+const originalLocalStorageSetItem = Storage.prototype.setItem;
+Storage.prototype.setItem = function setItem(key, value) {
+  originalLocalStorageSetItem.call(this, key, value);
+  if (
+    this === window.localStorage &&
+    ARONA_STORAGE_KEYS.includes(key) &&
+    auth.currentUser &&
+    !isApplyingCloudSnapshot
+  ) {
+    queueCloudStorageWrite();
+  }
+};
 
 function showDashboard() {
   loginPage.classList.add("hidden");
@@ -2011,8 +2124,13 @@ setPersistence(auth, browserLocalPersistence)
   .then(() => {
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        startCloudStorageSync(user);
         showDashboard();
       } else {
+        if (cloudUnsubscribe) {
+          cloudUnsubscribe();
+          cloudUnsubscribe = null;
+        }
         showLogin();
       }
     });
