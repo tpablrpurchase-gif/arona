@@ -313,8 +313,8 @@
             <div class="summary-icon">↗</div>
             <div>
               <p>Total Income</p>
-              <h3>₹ 1,25,000</h3>
-              <span>Demo data</span>
+              <h3 id="dashboard-income">₹0</h3>
+              <span>All-time live data</span>
             </div>
           </article>
 
@@ -322,8 +322,8 @@
             <div class="summary-icon">↘</div>
             <div>
               <p>Total Expenses</p>
-              <h3>₹ 78,500</h3>
-              <span>Demo data</span>
+              <h3 id="dashboard-expenses">₹0</h3>
+              <span>All-time live data</span>
             </div>
           </article>
 
@@ -331,8 +331,8 @@
             <div class="summary-icon">₹</div>
             <div>
               <p>Current Balance</p>
-              <h3>₹ 46,500</h3>
-              <span>Demo data</span>
+              <h3 id="dashboard-balance">₹0</h3>
+              <span>Income minus expenses</span>
             </div>
           </article>
 
@@ -340,8 +340,8 @@
             <div class="summary-icon">%</div>
             <div>
               <p>Net Profit</p>
-              <h3>37.2%</h3>
-              <span>Demo data</span>
+              <h3 id="dashboard-profit">0%</h3>
+              <span>Net profit rate</span>
             </div>
           </article>
         </section>
@@ -353,33 +353,13 @@
                 <h3>Cash Flow</h3>
                 <p>Monthly income and expense overview</p>
               </div>
-              <span class="status-badge">Demo</span>
+              <span class="status-badge">Live</span>
             </div>
-            <div class="bar-chart" aria-label="Demo cash flow chart">
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 72%"></span>
-                <small>Jan</small>
-              </div>
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 86%"></span>
-                <small>Feb</small>
-              </div>
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 64%"></span>
-                <small>Mar</small>
-              </div>
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 92%"></span>
-                <small>Apr</small>
-              </div>
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 78%"></span>
-                <small>May</small>
-              </div>
-              <div class="chart-column">
-                <span class="bar income-bar" style="height: 96%"></span>
-                <small>Jun</small>
-              </div>
+            <div class="chart-legend">
+              <span><i class="legend-income"></i> Income</span>
+              <span><i class="legend-expense"></i> Expenses</span>
+            </div>
+            <div id="dashboard-cash-flow" class="bar-chart" aria-label="Live cash flow chart">
             </div>
           </article>
 
@@ -403,23 +383,7 @@
               <p>Dashboard Preview - actual data next phase</p>
             </div>
           </div>
-          <div class="activity-list">
-            <div class="activity-item">
-              <span class="activity-icon income">↗</span>
-              <div>
-                <strong>Income added</strong>
-                <small>Demo entry - ₹ 25,000</small>
-              </div>
-              <time>Today</time>
-            </div>
-            <div class="activity-item">
-              <span class="activity-icon expense">↘</span>
-              <div>
-                <strong>Expense recorded</strong>
-                <small>Demo entry - ₹ 8,500</small>
-              </div>
-              <time>Yesterday</time>
-            </div>
+          <div id="dashboard-recent-activity" class="activity-list">
           </div>
         </section>
 

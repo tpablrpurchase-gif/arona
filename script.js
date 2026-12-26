@@ -101,6 +101,12 @@ const monthlyNetBalance = document.getElementById("monthly-net-balance");
 const monthlyRecordCount = document.getElementById("monthly-record-count");
 const monthlyReportRecordsBody = document.getElementById("monthly-report-records");
 const reportSnapshotsBody = document.getElementById("report-snapshots");
+const dashboardIncomeTotal = document.getElementById("dashboard-income");
+const dashboardExpenseTotal = document.getElementById("dashboard-expenses");
+const dashboardBalance = document.getElementById("dashboard-balance");
+const dashboardProfit = document.getElementById("dashboard-profit");
+const dashboardCashFlow = document.getElementById("dashboard-cash-flow");
+const dashboardRecentActivity = document.getElementById("dashboard-recent-activity");
 let cloudUnsubscribe = null;
 let cloudWriteTimer = null;
 let isApplyingCloudSnapshot = false;
@@ -126,6 +132,7 @@ function applyCloudStorageValues(values) {
     }
   });
   isApplyingCloudSnapshot = false;
+  renderDashboardData();
 }
 
 async function writeCloudStorageValues() {
@@ -282,6 +289,145 @@ function showDashboardModule() {
   document.querySelector(".activity-panel").classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach((item) => {
     item.classList.toggle("active", item.dataset.module === "Dashboard");
+  });
+  renderDashboardData();
+}
+
+function renderDashboardData() {
+  const incomeRecords = getIncomeRecords();
+  const expenseRecords = getExpenseRecords();
+
+  if (incomeRecords === null || expenseRecords === null) {
+    dashboardIncomeTotal.textContent = "—";
+    dashboardExpenseTotal.textContent = "—";
+    dashboardBalance.textContent = "—";
+    dashboardProfit.textContent = "—";
+    return;
+  }
+
+  const totalIncome = incomeRecords.reduce((sum, record) => sum + record.amount, 0);
+  const totalExpenses = expenseRecords.reduce((sum, record) => sum + record.amount, 0);
+  const balance = totalIncome - totalExpenses;
+  const profitRate = totalIncome > 0 ? (balance / totalIncome) * 100 : 0;
+
+  dashboardIncomeTotal.textContent = formatReportCurrency(totalIncome);
+  dashboardExpenseTotal.textContent = formatReportCurrency(totalExpenses);
+  dashboardBalance.textContent = formatReportCurrency(balance);
+  dashboardProfit.textContent = `${profitRate.toFixed(1)}%`;
+
+  renderDashboardCashFlow(incomeRecords, expenseRecords);
+  renderDashboardRecentActivity(incomeRecords, expenseRecords);
+}
+
+function renderDashboardCashFlow(incomeRecords, expenseRecords) {
+  dashboardCashFlow.replaceChildren();
+
+  const now = new Date();
+  const monthKeys = [];
+  for (let offset = 5; offset >= 0; offset -= 1) {
+    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    monthKeys.push({
+      key: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`,
+      label: new Intl.DateTimeFormat("kn-IN", { month: "short" }).format(date),
+    });
+  }
+
+  const incomeByMonth = Object.fromEntries(monthKeys.map(({ key }) => [key, 0]));
+  const expenseByMonth = Object.fromEntries(monthKeys.map(({ key }) => [key, 0]));
+
+  incomeRecords.forEach((record) => {
+    const key = record.date.slice(0, 7);
+    if (Object.prototype.hasOwnProperty.call(incomeByMonth, key)) {
+      incomeByMonth[key] += record.amount;
+    }
+  });
+  expenseRecords.forEach((record) => {
+    const key = record.date.slice(0, 7);
+    if (Object.prototype.hasOwnProperty.call(expenseByMonth, key)) {
+      expenseByMonth[key] += record.amount;
+    }
+  });
+
+  const maximum = Math.max(
+    ...monthKeys.flatMap(({ key }) => [
+      incomeByMonth[key],
+      expenseByMonth[key],
+    ]),
+    1,
+  );
+
+  monthKeys.forEach(({ key, label }) => {
+    const column = document.createElement("div");
+    column.className = "chart-column";
+
+    const bars = document.createElement("div");
+    bars.className = "chart-bars";
+
+    const incomeBar = document.createElement("span");
+    incomeBar.className = "bar income-bar";
+    incomeBar.style.height = `${Math.max(0, (incomeByMonth[key] / maximum) * 100)}%`;
+    incomeBar.title = `Income: ${formatReportCurrency(incomeByMonth[key])}`;
+
+    const expenseBar = document.createElement("span");
+    expenseBar.className = "bar expense-bar";
+    expenseBar.style.height = `${Math.max(0, (expenseByMonth[key] / maximum) * 100)}%`;
+    expenseBar.title = `Expenses: ${formatReportCurrency(expenseByMonth[key])}`;
+
+    const monthLabel = document.createElement("small");
+    monthLabel.textContent = label;
+
+    bars.append(incomeBar, expenseBar);
+    column.append(bars, monthLabel);
+    dashboardCashFlow.append(column);
+  });
+}
+
+function renderDashboardRecentActivity(incomeRecords, expenseRecords) {
+  dashboardRecentActivity.replaceChildren();
+
+  const activities = [
+    ...incomeRecords.map((record) => ({
+      date: record.date,
+      type: "Income",
+      description: record.description,
+      amount: record.amount,
+    })),
+    ...expenseRecords.map((record) => ({
+      date: record.date,
+      type: "Expense",
+      description: record.description,
+      amount: record.amount,
+    })),
+  ].sort((first, second) => second.date.localeCompare(first.date)).slice(0, 5);
+
+  if (activities.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "activity-empty";
+    empty.textContent = "Income ಅಥವಾ Expense ದಾಖಲೆಗಳಿಲ್ಲ.";
+    dashboardRecentActivity.append(empty);
+    return;
+  }
+
+  activities.forEach((activity) => {
+    const item = document.createElement("div");
+    item.className = "activity-item";
+
+    const icon = document.createElement("span");
+    icon.className = `activity-icon ${activity.type.toLowerCase()}`;
+    icon.textContent = activity.type === "Income" ? "↗" : "↘";
+
+    const details = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = `${activity.type} added`;
+    const description = document.createElement("small");
+    description.textContent = `${activity.description} — ${formatReportCurrency(activity.amount)}`;
+    details.append(title, description);
+
+    const date = document.createElement("time");
+    date.textContent = activity.date;
+
+    item.append(icon, details, date);
+    dashboardRecentActivity.append(item);
   });
 }
 

@@ -448,6 +448,35 @@ button {
   );
 }
 
+.chart-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-income {
+  background: var(--primary);
+}
+
+.legend-expense {
+  background: var(--red);
+}
+
 .chart-column {
   height: 100%;
   display: flex;
@@ -456,6 +485,22 @@ button {
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
+}
+
+.chart-bars {
+  height: calc(100% - 25px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+}
+
+.chart-bars .bar {
+  width: 13px;
+}
+
+.chart-bars .expense-bar {
+  background: linear-gradient(to top, var(--red), #f87171);
 }
 
 .bar {
@@ -531,6 +576,12 @@ button {
 .activity-item time {
   color: var(--muted);
   font-size: 12px;
+}
+
+.activity-empty {
+  padding: 22px 0;
+  color: var(--muted);
+  text-align: center;
 }
 
 .toast {
